@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebLab · Учебный курс</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="grid-lines"></div>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="scan"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#">
+    <span class="brand-mark">&lt;/&gt;</span>
+    <div class="brand-text"><b>WebLab</b><span>Интерактивный курс</span></div>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#state" class="active">Состояние</a>
+    <a href="#dataflow">Поток данных</a>
+    <a href="#modules">Модули</a>
+    <a href="#results">Итоги и Тест</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 01. СОСТОЯНИЕ -->
+  <section id="state" class="section">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">01 · МОЯ АКТИВНОСТЬ</span>
+        <h2>Состояние <span class="grad-text">обучения</span></h2>
+        <p class="lead">Отслеживайте процент выполнения заданий и прочитанных лекций.</p>
+      </div>
+      
+      <div class="state-cards reveal">
+        <div class="card">
+          <h3>Общий прогресс</h3>
+          <div class="big-progress">
+            <span id="totalPercent">0</span><span class="percent-sign">%</span>
+          </div>
+          <div class="progress-bar"><div id="totalProgressBar" class="progress-fill"></div></div>
+          <p class="muted small">Выполнено заданий: <span id="tasksDoneCount">0</span> из <span id="totalTasksCount">0</span></p>
+        </div>
+        <div class="card">
+          <h3>Изучено лекций</h3>
+          <div class="big-progress">
+            <span id="lecturesPercent">0</span><span class="percent-sign">%</span>
+          </div>
+          <div class="progress-bar"><div id="lecturesProgressBar" class="progress-fill"></div></div>
+          <p class="muted small">Прочитано: <span id="lecturesDoneCount">0</span> из <span id="totalLecturesCount">0</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. ПОТОК ДАННЫХ -->
+  <section id="dataflow" class="section bg-darker">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">02 · ВИЗУАЛИЗАЦИЯ ДАННЫХ</span>
+        <h2>Поток <span class="grad-text">данных</span></h2>
+        <p class="lead">Диаграмма вашего прогресса по каждому модулю.</p>
+      </div>
+      
+      <div class="card reveal chart-card">
+        <div class="chart-container" id="chartContainer">
+          <!-- Столбцы генерируются в JS -->
+        </div>
+        <div class="chart-legend">
+          <span><i class="dot" style="background: var(--amber);"></i> Лекции</span>
+          <span><i class="dot" style="background: var(--lime);"></i> Практика</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. МОДУЛИ -->
+  <section id="modules" class="section">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">03 · УЧЕБНАЯ ПРОГРАММА</span>
+        <h2>Учебные <span class="grad-text">модули</span></h2>
+        <p class="lead">Нажмите на модуль, чтобы раскрыть лекции, видео и задания.</p>
+      </div>
+      
+      <div class="modules-list reveal" id="modulesList">
+        <!-- Модули генерируются в JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. ИТОГИ И ТЕСТ -->
+  <section id="results" class="section bg-darker">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">04 · РЕЗУЛЬТАТ</span>
+        <h2>Итоги и проверка <span class="grad-text">знаний</span></h2>
+        <p class="lead">Сводка того, что вы изучили, и финальный тест.</p>
+      </div>
+
+      <div class="results-layout reveal">
+        <!-- Итоги -->
+        <div class="card results-summary">
+          <h3>Ваши итоги</h3>
+          <ul class="summary-list">
+            <li>
+              <span>Выполнено заданий:</span>
+              <strong id="resTasks">0 / 0</strong>
+            </li>
+            <li>
+              <span>Просмотрено лекций:</span>
+              <strong id="resLectures">0 / 0</strong>
+            </li>
+            <li>
+              <span>Пройдено тестов:</span>
+              <strong id="resTests">Не пройден</strong>
+            </li>
+            <li class="test-score-item">
+              <span>Лучший результат теста:</span>
+              <strong id="resBestScore">—</strong>
+            </li>
+          </ul>
+          <div class="summary-connection">
+            <p class="small">Связь с диаграммой: чем больше заданий выполнено, тем выше столбцы в разделе «Поток данных».</p>
+          </div>
+        </div>
+
+        <!-- Тест -->
+        <div class="card test-container" id="testContainer">
+          <div class="test-start" id="testStart">
+            <h3>Итоговый тест</h3>
+            <p class="muted small">Проверьте свои знания по всем модулям. В тесте 18 вопросов.</p>
+            <button class="btn btn-p" onclick="startTest()">Начать тест</button>
+          </div>
+          
+          <div class="test-quiz hidden" id="testQuiz">
+            <div class="test-header">
+              <span id="testProgress">Вопрос 1 из 18</span>
+              <span id="testScoreView">Правильно: 0</span>
+            </div>
+            <h4 id="questionText" class="question-text">Текст вопроса</h4>
+            <div class="options" id="optionsContainer">
+              <!-- Варианты ответов -->
+            </div>
+            <button class="btn btn-p" id="nextBtn" onclick="nextQuestion()" disabled>Далее</button>
+          </div>
+
+          <div class="test-result hidden" id="testResultView">
+            <h3>Тест завершен!</h3>
+            <div class="result-score"><span id="finalScore">0</span>/18</div>
+            <p id="resultMessage" class="muted">Отличный результат!</p>
+            <button class="btn btn-g" onclick="resetTest()">Пройти еще раз</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

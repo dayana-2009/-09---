@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WebLab · Учебный курс</title>
+<title>Лекция 09 · Архитектура обучения</title>
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,19 +19,65 @@
 <div class="grain" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="brand" href="#">
-    <span class="brand-mark">&lt;/&gt;</span>
-    <div class="brand-text"><b>WebLab</b><span>Интерактивный курс</span></div>
+  <a class="brand" href="#hero">
+    <span class="brand-mark">09</span>
+    <span class="brand-text">
+      <b>WEBLAB</b>
+      <span>Архитектура обучения</span>
+    </span>
   </a>
-  <nav class="nav-links" id="navLinks">
-    <a href="#state" class="active">Состояние</a>
+  
+  <nav class="nav-links">
+    <a href="#hero">Главная</a>
+    <a href="#state">Состояние</a>
     <a href="#dataflow">Поток данных</a>
     <a href="#modules">Модули</a>
-    <a href="#results">Итоги и Тест</a>
+    <a href="#results" class="nav-cta">Итоги и Тест</a>
   </nav>
+  
+  <div class="progress" id="progress"></div>
 </header>
 
 <main>
+  <!-- HERO / ГЛАВНАЯ -->
+  <section class="hero" id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Лекция 09 · Архитектура приложения</span>
+        <h1>Одно <span class="grad-text">состояние</span> — весь интерфейс</h1>
+        <p class="lead">Компоненты умеют открываться и закрываться. Но когда их становится двадцать, а данные приходят с сервера, возникает главный вопрос: <b>где живёт правда о приложении?</b> Сегодня строим архитектуру, в которой интерфейс — это функция от состояния, а не набор независимых виджетов.</p>
+        <div class="hero-actions">
+          <a class="btn btn-p" href="#modules">Начать лекцию <span aria-hidden="true">→</span></a>
+          <a class="btn btn-g" href="#state">Мой прогресс</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>7</b><span>учебных модулей</span></div>
+          <div class="stat"><b>19</b><span>занятий</span></div>
+          <div class="stat"><b>18</b><span>вопросов в тесте</span></div>
+        </div>
+      </div>
+
+      <div class="diagram">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot r"></span><span class="dot a"></span><span class="dot g"></span>
+            <span class="terminal-title">career-path.js</span>
+          </div>
+          <div class="terminal-body">
+            <div class="tline"><span class="tc">// твой карьерный трек</span></div>
+            <div class="tline"><span class="tk">const</span> <span class="tf">developer</span> = {</div>
+            <div class="tline">&nbsp;&nbsp;base: [<span class="ts">'HTML'</span>, <span class="ts">'CSS'</span>, <span class="ts">'JS'</span>],</div>
+            <div class="tline">&nbsp;&nbsp;next: <span class="ts">'React / Vue'</span>,</div>
+            <div class="tline">&nbsp;&nbsp;goal: <span class="ts">'Middle'</span>,</div>
+            <div class="tline">&nbsp;&nbsp;mindset: <span class="ts">'учиться каждый день'</span></div>
+            <div class="tline">}; <span class="cursor"></span></div>
+          </div>
+        </div>
+        <p class="hero-note"><b>Главная мысль:</b> фреймворки приходят и уходят, а сильная база HTML, CSS и JavaScript остаётся с вами навсегда.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 01. СОСТОЯНИЕ -->
   <section id="state" class="section">
     <div class="wrap">
@@ -66,15 +112,13 @@
   <section id="dataflow" class="section bg-darker">
     <div class="wrap">
       <div class="head reveal">
-        <span class="eyebrow">02 · ВИЗУАЛИЗАЦИЯ ДАННЫХ</span>
+        <span class="eyebrow">02 · ВИЗУАЛИЗАЦИЯ</span>
         <h2>Поток <span class="grad-text">данных</span></h2>
         <p class="lead">Диаграмма вашего прогресса по каждому модулю.</p>
       </div>
       
       <div class="card reveal chart-card">
-        <div class="chart-container" id="chartContainer">
-          <!-- Столбцы генерируются в JS -->
-        </div>
+        <div class="chart-container" id="chartContainer"></div>
         <div class="chart-legend">
           <span><i class="dot" style="background: var(--amber);"></i> Лекции</span>
           <span><i class="dot" style="background: var(--lime);"></i> Практика</span>
@@ -89,12 +133,10 @@
       <div class="head reveal">
         <span class="eyebrow">03 · УЧЕБНАЯ ПРОГРАММА</span>
         <h2>Учебные <span class="grad-text">модули</span></h2>
-        <p class="lead">Нажмите на модуль, чтобы раскрыть лекции, видео и задания.</p>
+        <p class="lead">Нажмите на модуль, чтобы раскрыть список лекций, посмотреть видео и выполнить задания.</p>
       </div>
       
-      <div class="modules-list reveal" id="modulesList">
-        <!-- Модули генерируются в JS -->
-      </div>
+      <div class="modules-list reveal" id="modulesList"></div>
     </div>
   </section>
 
@@ -108,37 +150,20 @@
       </div>
 
       <div class="results-layout reveal">
-        <!-- Итоги -->
         <div class="card results-summary">
           <h3>Ваши итоги</h3>
           <ul class="summary-list">
-            <li>
-              <span>Выполнено заданий:</span>
-              <strong id="resTasks">0 / 0</strong>
-            </li>
-            <li>
-              <span>Просмотрено лекций:</span>
-              <strong id="resLectures">0 / 0</strong>
-            </li>
-            <li>
-              <span>Пройдено тестов:</span>
-              <strong id="resTests">Не пройден</strong>
-            </li>
-            <li class="test-score-item">
-              <span>Лучший результат теста:</span>
-              <strong id="resBestScore">—</strong>
-            </li>
+            <li><span>Выполнено заданий:</span><strong id="resTasks">0 / 0</strong></li>
+            <li><span>Просмотрено лекций:</span><strong id="resLectures">0 / 0</strong></li>
+            <li><span>Пройдено тестов:</span><strong id="resTests">Не пройден</strong></li>
+            <li class="test-score-item"><span>Лучший результат:</span><strong id="resBestScore">—</strong></li>
           </ul>
-          <div class="summary-connection">
-            <p class="small">Связь с диаграммой: чем больше заданий выполнено, тем выше столбцы в разделе «Поток данных».</p>
-          </div>
         </div>
 
-        <!-- Тест -->
         <div class="card test-container" id="testContainer">
           <div class="test-start" id="testStart">
             <h3>Итоговый тест</h3>
-            <p class="muted small">Проверьте свои знания по всем модулям. В тесте 18 вопросов.</p>
+            <p class="muted small">Проверьте свои знания по всем 19 занятиям. В тесте 18 вопросов.</p>
             <button class="btn btn-p" onclick="startTest()">Начать тест</button>
           </div>
           
@@ -148,9 +173,7 @@
               <span id="testScoreView">Правильно: 0</span>
             </div>
             <h4 id="questionText" class="question-text">Текст вопроса</h4>
-            <div class="options" id="optionsContainer">
-              <!-- Варианты ответов -->
-            </div>
+            <div class="options" id="optionsContainer"></div>
             <button class="btn btn-p" id="nextBtn" onclick="nextQuestion()" disabled>Далее</button>
           </div>
 
@@ -165,6 +188,9 @@
     </div>
   </section>
 </main>
+
+<!-- КНОПКА НАВЕРХ -->
+<button class="to-top" id="toTop" aria-label="Прокрутить наверх">↑</button>
 
 <script src="script.js"></script>
 </body>

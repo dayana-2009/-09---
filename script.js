@@ -1,367 +1,131 @@
 // === ДАННЫЕ КУРСА (7 модулей, 19 занятий) ===
 const courseData = [
   {
-    id: 0,
-    title: "HTML и структура страницы",
+    id: 0, title: "HTML и структура страницы",
     lessons: [
-      { 
-        id: "1-1", title: "Структура HTML-документа", time: "20 минут", 
-        video: "https://rutube.ru/play/embed/977464839ea076d1c2573fda021fe3d3", 
-        content: `
-          <p>HTML задаёт структуру страницы. В начале документа указывают <code>&lt;!DOCTYPE html&gt;</code>, затем корневой элемент <code>&lt;html lang="ru"&gt;</code>.</p>
-          <ul>
-            <li><code>&lt;head&gt;</code> содержит кодировку, viewport, title и подключение стилей.</li>
-            <li><code>&lt;body&gt;</code> содержит всё видимое содержимое страницы.</li>
-            <li>Атрибут <code>alt</code> описывает изображение, а <code>src</code> указывает путь к нему.</li>
-          </ul>
-          <pre><code>&lt;!DOCTYPE html&gt;
+      { id: "1-1", title: "Структура HTML-документа", video: "https://rutube.ru/play/embed/977464839ea076d1c2573fda021fe3d3", content: `
+        <p>HTML задаёт структуру страницы. В начале документа указывают <code>&lt;!DOCTYPE html&gt;</code>, затем корневой элемент <code>&lt;html lang="ru"&gt;</code>.</p>
+        <ul><li><code>&lt;head&gt;</code> содержит кодировку, viewport, title и подключение стилей.</li><li><code>&lt;body&gt;</code> содержит всё видимое содержимое страницы.</li><li>Атрибут <code>alt</code> описывает изображение, а <code>src</code> указывает путь к нему.</li></ul>
+        <pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="ru"&gt;
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
   &lt;title&gt;Мой сайт&lt;/title&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;h1&gt;Привет, мир!&lt;/h1&gt;
 &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        `, 
-        task: "Создай index.html с корректной структурой. Добавь заголовок h1, абзац и изображение с осмысленным alt. Проверь страницу в браузере." 
-      },
-      { 
-        id: "1-2", title: "Теги, вложенность и элементы", time: "25 минут", 
-        video: "https://rutube.ru/play/embed/9416ada4282ff84382b744f08b3ea831", 
-        content: `
-          <p>Теги задают смысл и структуру содержимого. Блочные элементы обычно начинаются с новой строки и занимают доступную ширину. Строчные располагаются внутри текстового потока.</p>
-          <ul>
-            <li><code>&lt;div&gt;</code> — блочный контейнер без собственного смыслового значения.</li>
-            <li><code>&lt;span&gt;</code> — строчный контейнер.</li>
-            <li>Вложенные теги должны закрываться в обратном порядке относительно открытия.</li>
-          </ul>
-          <pre><code>&lt;p&gt;Текст с &lt;strong&gt;жирным&lt;/strong&gt; и &lt;em&gt;курсивом&lt;/em&gt;.&lt;/p&gt;</code></pre>
-        `, 
-        task: "Сверстай карточку статьи: заголовок, абзац, список из трёх пунктов и ссылку. Проверь корректность вложенности тегов." 
-      }
+&lt;/html&gt;</code></pre>`, task: "Создай index.html с корректной структурой. Добавь заголовок h1, абзац и изображение с осмысленным alt." },
+      { id: "1-2", title: "Теги, вложенность и элементы", video: "https://rutube.ru/play/embed/9416ada4282ff84382b744f08b3ea831", content: `
+        <p>Теги задают смысл и структуру содержимого. Блочные элементы занимают доступную ширину. Строчные располагаются внутри текстового потока.</p>
+        <ul><li><code>&lt;div&gt;</code> — блочный контейнер.</li><li><code>&lt;span&gt;</code> — строчный контейнер.</li><li>Вложенные теги должны закрываться в обратном порядке относительно открытия.</li></ul>
+        <pre><code>&lt;p&gt;Текст с &lt;strong&gt;жирным&lt;/strong&gt; и &lt;em&gt;курсивом&lt;/em&gt;.&lt;/p&gt;</code></pre>`, task: "Сверстай карточку статьи: заголовок, абзац, список из трёх пунктов и ссылку." }
     ]
   },
   {
-    id: 1,
-    title: "Основы JavaScript",
+    id: 1, title: "Основы JavaScript",
     lessons: [
-      { 
-        id: "2-1", title: "JavaScript: переменные и типы данных", time: "25 минут", 
-        video: "https://rutube.ru/play/embed/d1da5a25cc60790dc3d84f0619c4dbee", 
-        content: `
-          <p>JavaScript выполняется в браузере и добавляет странице поведение: реагирует на клики, меняет HTML и CSS, проверяет формы и загружает данные.</p>
-          <ul>
-            <li><code>const</code> — значение переменной не переназначается.</li>
-            <li><code>let</code> — значение можно менять.</li>
-            <li>Типы данных: строка, число, boolean, null, undefined, объект и массив.</li>
-          </ul>
-          <pre><code>const title = 'Мой сайт';
+      { id: "2-1", title: "Переменные и типы данных", video: "https://rutube.ru/play/embed/d1da5a25cc60790dc3d84f0619c4dbee", content: `
+        <p>JavaScript выполняется в браузере и добавляет странице поведение: реагирует на клики, меняет HTML и CSS.</p>
+        <ul><li><code>const</code> — значение переменной не переназначается.</li><li><code>let</code> — значение можно менять.</li><li>Типы данных: строка, число, boolean, null, undefined, объект и массив.</li></ul>
+        <pre><code>const title = 'Мой сайт';
 let count = 0;
 count = count + 1;
-const skills = ['HTML', 'CSS', 'JS'];
-console.log(title, count, skills);</code></pre>
-        `, 
-        task: "Создай переменные для названия сайта, количества страниц и списка из трёх технологий. Выведи их в консоль и попробуй изменить let-переменную." 
-      },
-      { 
-        id: "2-2", title: "Условия и подключение скрипта", time: "20 минут", 
-        video: "https://rutube.ru/play/embed/04566b9d69a3a0f38ace2c16b3e2aa0d", 
-        content: `
-          <p>Скрипт обычно подключают отдельным файлом. Атрибут <code>defer</code> откладывает выполнение до построения HTML-дерева DOM.</p>
-          <p>Условия <code>if</code>, <code>else if</code> и <code>else</code> позволяют выполнять разные блоки кода в зависимости от значения.</p>
-          <pre><code>const hour = 14;
+const skills = ['HTML', 'CSS', 'JS'];</code></pre>`, task: "Создай переменные для названия сайта, количества страниц и списка из трёх технологий. Выведи их в консоль." },
+      { id: "2-2", title: "Условия и подключение скрипта", video: "https://rutube.ru/play/embed/04566b9d69a3a0f38ace2c16b3e2aa0d", content: `
+        <p>Скрипт обычно подключают отдельным файлом. Атрибут <code>defer</code> откладывает выполнение до построения HTML-дерева DOM.</p>
+        <p>Условия <code>if</code>, <code>else if</code> и <code>else</code> позволяют выполнять разные блоки кода в зависимости от значения.</p>
+        <pre><code>const hour = 14;
 if (hour &lt; 12) {
   console.log('Доброе утро');
 } else if (hour &lt; 18) {
   console.log('Добрый день');
 } else {
   console.log('Добрый вечер');
-}</code></pre>
-        `, 
-        task: "Подключи script.js через defer. Напиши условие, которое выводит разное сообщение для утра, дня и вечера." 
-      }
+}</code></pre>`, task: "Подключи script.js через defer. Напиши условие, которое выводит разное сообщение для утра, дня и вечера." }
     ]
   },
   {
-    id: 2,
-    title: "Веб-разработка и публикация",
+    id: 2, title: "Веб-разработка и публикация",
     lessons: [
-      { 
-        id: "3-1", title: "Как устроена веб-разработка", time: "25 минут", 
-        video: "https://rutube.ru/play/embed/e2e05468ab217d7445ae76b91cbcf499", 
-        content: `
-          <p>Веб-разработка — процесс создания сайтов и веб-приложений от идеи и дизайна до публикации и поддержки.</p>
-          <ul>
-            <li>Frontend — то, что видит пользователь.</li>
-            <li>Backend — логика и данные на сервере.</li>
-            <li>Инфраструктура — серверы, домены и сети.</li>
-          </ul>
-          <p>Когда пользователь вводит адрес, браузер обращается к DNS, получает IP-адрес, устанавливает соединение, отправляет HTTP-запрос и получает ответ с кодом страницы.</p>
-        `, 
-        task: "Нарисуй или опиши путь открытия сайта из 6–8 шагов: от ввода адреса до отображения страницы в браузере." 
-      },
-      { 
-        id: "3-2", title: "Публикация сайта: домены и хостинг", time: "30 минут", 
-        video: "https://rutube.ru/play/embed/594ce38eb1ccd2d0d5ada618de1fd66d", 
-        content: `
-          <p>Публикация сайта — размещение файлов на сервере, доступном из интернета. Статический хостинг отдаёт готовые HTML, CSS и JS-файлы.</p>
-          <ul>
-            <li>URL состоит из протокола, домена, пути, параметров и якоря.</li>
-            <li>DNS связывает доменное имя с IP-адресом.</li>
-            <li>HTTPS добавляет шифрование к HTTP.</li>
-            <li>200 — успешно; 301/302 — перенаправление; 403 — доступ запрещён; 404 — не найдено; 500 — ошибка сервера.</li>
-          </ul>
-        `, 
-        task: "Разбери любой адрес сайта на протокол, домен, путь и параметры. Затем объясни разницу между HTTP и HTTPS и значения кодов 200, 404 и 500." 
-      },
-      { 
-        id: "3-3", title: "Публикация сайта на GitHub Pages", time: "30 минут", 
-        video: "https://rutube.ru/play/embed/594ce38eb1ccd2d0d5ada618de1fd66d", 
-        content: `
-          <p>GitHub Pages — бесплатный хостинг статических сайтов прямо из репозитория GitHub. Идеально для портфолио, лендингов и учебных проектов.</p>
-          <p><strong>Пошаговый алгоритм:</strong></p>
-          <ol>
-            <li>Создайте аккаунт на github.com.</li>
-            <li>Создайте новый репозиторий. Имя: <code>username.github.io</code> (для главного сайта) или любое (для проекта).</li>
-            <li>Загрузите файлы <code>index.html</code>, <code>style.css</code>, <code>script.js</code> в корень репозитория.</li>
-            <li>Перейдите: Settings → Pages.</li>
-            <li>В разделе Source выберите ветку <code>main</code> и папку <code>/root</code>. Нажмите Save.</li>
-            <li>Через 1–2 минуты сайт будет доступен по адресу <code>https://username.github.io/repo-name/</code>.</li>
-          </ol>
-        `, 
-        task: "Опубликуйте любой свой статический сайт (можно из предыдущих заданий) на GitHub Pages. Пришлите ссылку на репозиторий и на работающий сайт." 
-      },
-      { 
-        id: "3-4", title: "Локальный сервер", time: "25 минут", 
-        video: "https://rutube.ru/play/embed/e2e05468ab217d7445ae76b91cbcf499", 
-        content: `
-          <p>Зачем нужен локальный сервер? Если вы открываете <code>index.html</code> двойным кликом, браузер использует протокол <code>file://</code>. Это ломает <code>fetch()</code>, модули JS, cookies и относительные пути.</p>
-          <p>Локальный сервер запускает файлы через <code>http://localhost</code> — как настоящий сайт.</p>
-          <ul>
-            <li><strong>Live Server (VS Code)</strong> — расширение, самый простой вариант для статики.</li>
-            <li><strong>XAMPP</strong> — Apache + PHP + MySQL в одном установщике. Кроссплатформенный.</li>
-            <li><strong>OpenServer</strong> — популярный в СНГ, Windows-only, с удобным треем.</li>
-          </ul>
-        `, 
-        task: "Установите Live Server (или XAMPP) и запустите свой учебный проект через http://localhost. Сравните: что изменилось по сравнению с открытием файла напрямую?" 
-      }
+      { id: "3-1", title: "Как устроена веб-разработка", video: "https://rutube.ru/play/embed/e2e05468ab217d7445ae76b91cbcf499", content: `
+        <p>Веб-разработка — процесс создания сайтов от идеи и дизайна до публикации и поддержки.</p>
+        <ul><li>Frontend — то, что видит пользователь.</li><li>Backend — логика и данные на сервере.</li><li>Инфраструктура — серверы, домены и сети.</li></ul>`, task: "Нарисуй или опиши путь открытия сайта из 6–8 шагов: от ввода адреса до отображения страницы в браузере." },
+      { id: "3-2", title: "Публикация сайта: домены и хостинг", video: "https://rutube.ru/play/embed/594ce38eb1ccd2d0d5ada618de1fd66d", content: `
+        <p>Публикация сайта — размещение файлов на сервере, доступном из интернета. Статический хостинг отдаёт готовые HTML, CSS и JS-файлы.</p>
+        <ul><li>URL состоит из протокола, домена, пути и параметров.</li><li>DNS связывает доменное имя с IP-адресом.</li><li>200 — успешно; 404 — не найдено; 500 — ошибка сервера.</li></ul>`, task: "Разбери любой адрес сайта на протокол, домен, путь и параметры. Объясни разницу между HTTP и HTTPS." },
+      { id: "3-3", title: "Публикация сайта на GitHub Pages", video: "https://rutube.ru/play/embed/594ce38eb1ccd2d0d5ada618de1fd66d", content: `
+        <p>GitHub Pages — бесплатный хостинг статических сайтов прямо из репозитория GitHub.</p>
+        <ol><li>Создайте аккаунт на github.com.</li><li>Создайте новый репозиторий (например, <code>username.github.io</code>).</li><li>Загрузите файлы <code>index.html</code>, <code>style.css</code>, <code>script.js</code> в корень.</li><li>Перейдите: Settings → Pages. Выберите ветку <code>main</code> и папку <code>/root</code>.</li><li>Через 1–2 минуты сайт будет доступен!</li></ol>`, task: "Опубликуйте любой свой статический сайт на GitHub Pages. Пришлите ссылку на репозиторий и на работающий сайт." },
+      { id: "3-4", title: "Локальный сервер", video: "https://rutube.ru/play/embed/e2e05468ab217d7445ae76b91cbcf499", content: `
+        <p>Если вы открываете <code>index.html</code> двойным кликом, браузер использует протокол <code>file://</code>. Это ломает <code>fetch()</code>, модули JS и относительные пути.</p>
+        <p>Локальный сервер запускает файлы через <code>http://localhost</code> — как настоящий сайт. Для этого используют Live Server (VS Code), XAMPP или OpenServer.</p>`, task: "Установите Live Server (или XAMPP) и запустите свой учебный проект через http://localhost." }
     ]
   },
   {
-    id: 3,
-    title: "API, JSON и Fetch",
+    id: 3, title: "API, JSON и Fetch",
     lessons: [
-      { 
-        id: "4-1", title: "Данные с сервера: API и JSON", time: "30 минут", 
-        video: "https://rutube.ru/play/embed/22efdc6e1ab9c26fbf955ea8ee91ae2c", 
-        content: `
-          <p>API — интерфейс, через который программа обращается к сервису за данными или услугами. Запрос содержит метод, URL, заголовки и иногда тело.</p>
-          <ul>
-            <li>GET — получить данные.</li>
-            <li>POST — создать данные.</li>
-            <li>PUT/PATCH — обновить.</li>
-            <li>DELETE — удалить.</li>
-          </ul>
-          <p>JSON — общий формат обмена. Ключи и строки записываются в двойных кавычках; числа, true, false и null — без кавычек.</p>
-          <pre><code>const json = '{"name":"Ардан","age":17}';
-const user = JSON.parse(json);
-const text = JSON.stringify(user);</code></pre>
-        `, 
-        task: "Создай JSON-объект пользователя с полями name, age и skills. Преобразуй JSON-строку в объект через JSON.parse, затем обратно через JSON.stringify." 
-      },
-      { 
-        id: "4-2", title: "Fetch, промисы и async/await", time: "30 минут", 
-        video: "https://rutube.ru/play/embed/22efdc6e1ab9c26fbf955ea8ee91ae2c", 
-        content: `
-          <p><code>fetch()</code> отправляет запрос и возвращает Promise — обещание результата в будущем.</p>
-          <p>Сначала ожидаем ответ, затем отдельно читаем тело ответа методом <code>json()</code>. Для этого удобно использовать async/await.</p>
-          <pre><code>async function loadUser() {
+      { id: "4-1", title: "Данные с сервера: API и JSON", video: "https://rutube.ru/play/embed/22efdc6e1ab9c26fbf955ea8ee91ae2c", content: `
+        <p>API — интерфейс, через который программа обращается к сервису за данными. Методы: GET (получить), POST (создать), PUT/PATCH (обновить), DELETE (удалить).</p>
+        <p>JSON — общий формат обмена. Ключи и строки записываются в двойных кавычках.</p>
+        <pre><code>const json = '{"name":"Ардан","age":17}';
+const user = JSON.parse(json);</code></pre>`, task: "Создай JSON-объект пользователя. Преобразуй его в строку через JSON.stringify и обратно через JSON.parse." },
+      { id: "4-2", title: "Fetch, промисы и async/await", video: "https://rutube.ru/play/embed/22efdc6e1ab9c26fbf955ea8ee91ae2c", content: `
+        <p><code>fetch()</code> отправляет запрос и возвращает Promise. Сначала ожидаем ответ, затем отдельно читаем тело ответа методом <code>json()</code>.</p>
+        <pre><code>async function loadUser() {
   const response = await fetch('https://api.github.com/users/octocat');
   const data = await response.json();
   console.log(data);
 }
-loadUser();</code></pre>
-        `, 
-        task: "Сделай GET-запрос к https://api.github.com/users/octocat. Выведи в консоль login и public_repos. Добавь текст загрузки на время запроса." 
-      },
-      { 
-        id: "4-3", title: "HTTP-заголовки и CORS", time: "25 минут", 
-        video: "https://rutube.ru/play/embed/ff1b418d376c904218d400eb63ba5c5f", 
-        content: `
-          <p>HTTP-заголовки — метаданные запроса и ответа. Они не видны пользователю, но управляют кэшем, типом данных, авторизацией и безопасностью.</p>
-          <p><strong>Заголовки запроса (клиент → сервер):</strong></p>
-          <ul>
-            <li><code>Accept</code> — какой тип данных ожидаем (<code>application/json</code>).</li>
-            <li><code>Authorization</code> — токен или логин/пароль.</li>
-            <li><code>Content-Type</code> — тип тела запроса (при POST).</li>
-          </ul>
-          <p><strong>CORS</strong> — механизм безопасности браузера. По умолчанию JS с сайта <code>site-a.ru</code> не может читать ответ с <code>api.site-b.ru</code>, если сервер B не разрешил это заголовком:</p>
-          <pre><code>Access-Control-Allow-Origin: https://site-a.ru
-# или для всех:
-Access-Control-Allow-Origin: *</code></pre>
-        `, 
-        task: "Откройте DevTools → Network, выберите любой запрос и найдите в Headers: Content-Type, Cache-Control, Access-Control-Allow-Origin. Запишите значения." 
-      }
+loadUser();</code></pre>`, task: "Сделай GET-запрос к https://api.github.com/users/octocat. Выведи в консоль login и public_repos." },
+      { id: "4-3", title: "HTTP-заголовки и CORS", video: "https://rutube.ru/play/embed/ff1b418d376c904218d400eb63ba5c5f", content: `
+        <p>HTTP-заголовки управляют кэшем, типом данных и безопасностью. <strong>CORS</strong> — механизм безопасности браузера. Сервер должен разрешить источник заголовком <code>Access-Control-Allow-Origin</code>.</p>`, task: "Откройте DevTools → Network, выберите любой запрос и найдите в Headers: Content-Type и Access-Control-Allow-Origin." }
     ]
   },
   {
-    id: 4,
-    title: "Обработка ошибок",
+    id: 4, title: "Обработка ошибок",
     lessons: [
-      { 
-        id: "5-1", title: "Обработка ошибок fetch", time: "25 минут", 
-        video: "https://rutube.ru/play/embed/22efdc6e1ab9c26fbf955ea8ee91ae2c", 
-        content: `
-          <p>Важная особенность: fetch отклоняет Promise при сетевом сбое. Если сервер вернул 404 или 500, ответ всё равно получен, поэтому нужно вручную проверить <code>response.ok</code>.</p>
-          <ul>
-            <li>Сетевые ошибки — обрабатываются через try/catch.</li>
-            <li>HTTP-ошибки — проверяются через response.ok.</li>
-            <li>finally — место для завершающих действий, например скрытия индикатора загрузки.</li>
-          </ul>
-          <pre><code>async function loadUser(login) {
+      { id: "5-1", title: "Обработка ошибок fetch", video: "https://rutube.ru/play/embed/22efdc6e1ab9c26fbf955ea8ee91ae2c", content: `
+        <p>fetch отклоняет Promise при сетевом сбое. Если сервер вернул 404 или 500, нужно вручную проверить <code>response.ok</code>.</p>
+        <pre><code>async function loadUser(login) {
   try {
     const response = await fetch(\`https://api.github.com/users/\${login}\`);
     if (!response.ok) throw new Error('HTTP ' + response.status);
     return await response.json();
   } catch (error) {
-    console.error('Не удалось загрузить профиль:', error);
-    return null;
+    console.error('Ошибка:', error);
   }
-}</code></pre>
-        `, 
-        task: "Доработай функцию загрузки пользователя: проверь response.ok, добавь try/catch и верни null при ошибке. Проверь её с несуществующим логином." 
-      },
-      { 
-        id: "5-2", title: "Отправка данных методом POST", time: "20 минут", 
-        video: "https://rutube.ru/play/embed/22efdc6e1ab9c26fbf955ea8ee91ae2c", 
-        content: `
-          <p>Для отправки данных у fetch передают второй аргумент — объект настроек. В нём указывают метод, заголовки и тело запроса.</p>
-          <pre><code>const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
+}</code></pre>`, task: "Доработай функцию загрузки: проверь response.ok, добавь try/catch и верни null при ошибке." },
+      { id: "5-2", title: "Отправка данных методом POST", video: "https://rutube.ru/play/embed/22efdc6e1ab9c26fbf955ea8ee91ae2c", content: `
+        <p>Для отправки данных у fetch передают второй аргумент — объект настроек (метод, заголовки, тело).</p>
+        <pre><code>const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    title: 'Моя первая запись',
-    body: 'Текст записи',
-    userId: 1
-  })
-});
-const result = await response.json();</code></pre>
-        `, 
-        task: "Отправь POST-запрос на JSONPlaceholder с title, body и userId. Прочитай JSON-ответ и выведи его id." 
-      }
+  body: JSON.stringify({ title: 'Запись', userId: 1 })
+});</code></pre>`, task: "Отправь POST-запрос на JSONPlaceholder с title, body и userId. Выведи полученный id." }
     ]
   },
   {
-    id: 5,
-    title: "Компоненты интерфейса",
+    id: 5, title: "Компоненты интерфейса",
     lessons: [
-      { 
-        id: "6-1", title: "Компоненты интерфейса", time: "25 минут", 
-        video: "https://rutube.ru/play/embed/dbf358ed85820d50630dc13a8c58821d", 
-        content: `
-          <p>Компонент — самостоятельный, переиспользуемый кусочек интерфейса со своей разметкой, стилями и логикой. Примеры: кнопка, карточка, меню, модальное окно, слайдер, вкладки и форма.</p>
-          <ul>
-            <li>Переиспользование — один компонент можно применять на разных страницах.</li>
-            <li>Изоляция — изменение меню не должно ломать форму.</li>
-            <li>Понятность — по структуре проекта ясно, где что находится.</li>
-          </ul>
-        `, 
-        task: "Сделай карточку-компонент с заголовком, описанием и кнопкой. Используй её дважды с разными данными." 
-      },
-      { 
-        id: "6-2", title: "Доступность и управление", time: "25 минут", 
-        video: "https://rutube.ru/play/embed/dbf358ed85820d50630dc13a8c58821d", 
-        content: `
-          <p>Доступность — требование к интерфейсу. Для меню-бургера важны <code>aria-expanded</code>, <code>aria-controls</code> и <code>aria-label</code>.</p>
-          <p>Модальное окно использует <code>role="dialog"</code>, <code>aria-modal="true"</code> и <code>aria-labelledby</code>. Его ожидаемо закрывать по Escape и клику на фон, а фокус должен попадать внутрь окна и возвращаться назад.</p>
-          <p>Всё, что открывается мышью, должно быть доступно с клавиатуры через Tab и Enter.</p>
-        `, 
-        task: "Создай кнопку меню с aria-expanded и aria-controls. При клике открывай/закрывай меню, меняй aria-label. Проверь работу только клавишами Tab и Enter." 
-      },
-      { 
-        id: "6-3", title: "CSS-переменные и адаптив", time: "25 минут", 
-        video: "https://rutube.ru/play/embed/9416ada4282ff84382b744f08b3ea831", 
-        content: `
-          <p>CSS-переменные (custom properties) позволяют хранить значения в одном месте и переиспользовать их по всему проекту.</p>
-          <pre><code>:root {
-  --color-primary: #00d4ff;
-  --color-bg: #061220;
-  --radius: 12px;
-}
-.button {
-  background: var(--color-primary);
-  border-radius: var(--radius);
-}</code></pre>
-          <p>Адаптивность — способность сайта подстраиваться под размер экрана. Основной инструмент — <code>@media</code>:</p>
-          <pre><code>/* Мобильные по умолчанию */
-.card { padding: 12px; }
-/* Планшеты и десктоп */
-@media (min-width: 700px) {
-  .card { padding: 24px; }
-}</code></pre>
-        `, 
-        task: "Перепишите стили любой своей страницы через CSS-переменные. Добавьте media-запрос: на мобильном карточки в одну колонку, на десктопе — в две." 
-      },
-      { 
-        id: "6-4", title: "Формы и валидация", time: "30 минут", 
-        video: "https://rutube.ru/play/embed/9f972486c15b3f427aac7b896bb5408e", 
-        content: `
-          <p>Форма — главный способ получить данные от пользователя.</p>
-          <p>Встроенная валидация — браузер сам проверяет:</p>
-          <ul>
-            <li><code>required</code> — поле обязательно.</li>
-            <li><code>type="email"</code> — формат email.</li>
-            <li><code>min</code> / <code>max</code> — диапазон чисел.</li>
-            <li><code>pattern</code> — регулярное выражение.</li>
-            <li><code>minlength</code> / <code>maxlength</code> — длина строки.</li>
-          </ul>
-          <p>JS-валидация — когда нужно больше контроля:</p>
-          <pre><code>form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const email = form.email.value.trim();
-  if (!email.includes('@')) {
-    alert('Некорректный email');
-    return;
-  }
-  // отправка через fetch...
-});</code></pre>
-        `, 
-        task: "Сделайте форму регистрации: имя, email, пароль. Добавьте required, type=\"email\", minlength=\"6\". При отправке проверьте данные через JS и выведите сообщение об ошибке, если что-то не так." 
-      }
+      { id: "6-1", title: "Компоненты интерфейса", video: "https://rutube.ru/play/embed/dbf358ed85820d50630dc13a8c58821d", content: `
+        <p>Компонент — самостоятельный, переиспользуемый кусочек интерфейса со своей разметкой, стилями и логикой.</p>`, task: "Сделай карточку-компонент с заголовком, описанием и кнопкой. Используй её дважды с разными данными." },
+      { id: "6-2", title: "Доступность и управление", video: "https://rutube.ru/play/embed/dbf358ed85820d50630dc13a8c58821d", content: `
+        <p>Для меню-бургера важны <code>aria-expanded</code> и <code>aria-controls</code>. Модальное окно использует <code>role="dialog"</code>. Всё должно быть доступно с клавиатуры (Tab/Enter).</p>`, task: "Создай кнопку меню с aria-expanded и aria-controls. Проверь работу только клавишами Tab и Enter." },
+      { id: "6-3", title: "CSS-переменные и адаптив", video: "https://rutube.ru/play/embed/9416ada4282ff84382b744f08b3ea831", content: `
+        <p>CSS-переменные позволяют хранить значения в одном месте. Адаптивность достигается через <code>@media</code>.</p>
+        <pre><code>:root { --color-primary: #00d4ff; }
+.button { background: var(--color-primary); }
+@media (min-width: 700px) { .card { padding: 24px; } }</code></pre>`, task: "Перепишите стили через CSS-переменные. Добавьте media-запрос: на мобильном карточки в одну колонку." },
+      { id: "6-4", title: "Формы и валидация", video: "https://rutube.ru/play/embed/9f972486c15b3f427aac7b896bb5408e", content: `
+        <p>Встроенная валидация браузера: <code>required</code>, <code>type="email"</code>, <code>minlength</code>. Для большего контроля используют JS-валидацию.</p>`, task: "Сделайте форму регистрации: имя, email, пароль. Добавьте required и проверку через JS." }
     ]
   },
   {
-    id: 6,
-    title: "Заключение и рост",
+    id: 6, title: "Заключение и рост",
     lessons: [
-      { 
-        id: "7-1", title: "Заключение: путь разработчика", time: "15 минут", 
-        video: "https://rutube.ru/play/embed/e2e05468ab217d7445ae76b91cbcf499", 
-        content: `
-          <p>Вы прошли путь от HTML-документа до публикации сайта и работы с API. Это фундамент, на котором строится всё остальное.</p>
-          <p><strong>Что вы уже умеете:</strong></p>
-          <ul>
-            <li>Строить структуру страницы (HTML).</li>
-            <li>Добавлять поведение и логику (JavaScript).</li>
-            <li>Получать данные с сервера (fetch, JSON, async/await).</li>
-            <li>Обрабатывать ошибки и отправлять данные (POST).</li>
-            <li>Собирать интерфейсы из компонентов и делать их доступными.</li>
-            <li>Публиковать статический сайт (GitHub Pages) и поднимать локальный сервер (Apache/XAMPP).</li>
-          </ul>
-          <p><strong>Куда двигаться дальше:</strong></p>
-          <ul>
-            <li>CSS-фреймворки: Tailwind, Bootstrap.</li>
-            <li>JS-фреймворки: React, Vue, Svelte.</li>
-            <li>Backend: Node.js + Express, Python + Django, PHP.</li>
-            <li>Базы данных: SQL (PostgreSQL, MySQL), NoSQL (MongoDB).</li>
-            <li>Инструменты: Git, Webpack/Vite, тесты (Vitest, Playwright).</li>
-          </ul>
-        `, 
-        task: "Составьте личный план на 3 месяца: какой фреймворк или backend выучить, какой проект сделать и где его опубликовать. Запишите в заметках к занятию." 
-      }
+      { id: "7-1", title: "Заключение: путь разработчика", video: "https://rutube.ru/play/embed/e2e05468ab217d7445ae76b91cbcf499", content: `
+        <p>Вы прошли путь от HTML-документа до работы с API. Это фундамент. Дальше: фреймворки (React, Vue), Backend (Node.js) и инструменты (Git, Vite).</p>`, task: "Составьте личный план на 3 месяца: какой фреймворк выучить и какой проект сделать." }
     ]
   }
 ];
@@ -375,7 +139,7 @@ const quizData = [
   { q: "Какие три уровня входят в систему веб-разработки?", a: ["HTML, CSS, JS", "Frontend, Backend, инфраструктура", "Браузер, экран, клавиатура", "DNS, URL, JSON"], correct: 1 },
   { q: "Что делает DNS?", a: ["Шифрует страницу", "Связывает домен с IP-адресом", "Создаёт HTML", "Проверяет JavaScript"], correct: 1 },
   { q: "Что означает метод HTTP GET?", a: ["Удалить данные", "Обновить данные", "Получить данные", "Создать данные"], correct: 2 },
-  { q: "В каком формате обычно передают данные API в этом курсе?", a: ["JSON", "PNG", "CSS", "MP3"], correct: 0 },
+  { q: "В каком формате обычно передают данные API?", a: ["JSON", "PNG", "CSS", "MP3"], correct: 0 },
   { q: "Как fetch реагирует на HTTP 404?", a: ["Всегда отклоняет Promise", "Считает запрос успешным на уровне сети; нужно проверить response.ok", "Автоматически повторяет запрос", "Перезагружает страницу"], correct: 1 },
   { q: "Что обычно указывают в теле POST-запроса с JSON?", a: ["JSON.stringify(data)", "document.querySelector", "window.location", "console.clear"], correct: 0 },
   { q: "Что такое компонент интерфейса?", a: ["Любая картинка", "Переиспользуемая часть интерфейса со своей разметкой, стилями и логикой", "Только CSS-файл", "Серверная база данных"], correct: 1 },
@@ -389,13 +153,8 @@ const quizData = [
 ];
 
 // === СОСТОЯНИЕ ===
-const STORAGE = 'weblab-progress-v8';
-let state = {
-  readLectures: [],
-  doneTasks: [],
-  testScore: 0,
-  testPassed: false
-};
+const STORAGE = 'lecture9-final-v2';
+let state = { read: [], done: [], testScore: 0, testPassed: false };
 
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE));
@@ -407,7 +166,6 @@ function saveState() {
   updateUI();
 }
 
-// === ИНИЦИАЛИЗАЦИЯ ===
 document.addEventListener('DOMContentLoaded', () => {
   renderModules();
   updateUI();
@@ -424,12 +182,12 @@ function renderModules() {
     
     let lessonsHTML = '';
     module.lessons.forEach(lesson => {
-      const isRead = state.readLectures.includes(lesson.id);
-      const isDone = state.doneTasks.includes(lesson.id);
+      const isRead = state.read.includes(lesson.id);
+      const isDone = state.done.includes(lesson.id);
       
       lessonsHTML += `
         <div class="lesson-item">
-          <div class="lesson-title">${lesson.title} <span class="muted small" style="font-weight:400;margin-left:10px;">(${lesson.time})</span></div>
+          <div class="lesson-title">${lesson.title}</div>
           <div class="lesson-grid">
             <div class="lesson-block">
               <h4>📖 Лекция</h4>
@@ -446,7 +204,7 @@ function renderModules() {
             </div>
             <div class="lesson-block" style="grid-column: 1 / -1;">
               <h4>✎ Практическое задание</h4>
-              <p class="lesson-text" style="margin-bottom:16px;">${lesson.task}</p>
+              <p class="muted small" style="margin-bottom:16px;">${lesson.task}</p>
               <button class="check-btn ${isDone ? 'done' : ''}" onclick="toggleTask('${lesson.id}')">
                 ${isDone ? '✓ Задание выполнено' : 'Отметить выполненным'}
               </button>
@@ -479,57 +237,44 @@ function toggleModule(header) {
   module.classList.toggle('active');
 }
 
-// === ЛОГИКА ОТМЕТОК ===
-function toggleLecture(id) {
-  const idx = state.readLectures.indexOf(id);
-  if (idx === -1) state.readLectures.push(id);
-  else state.readLectures.splice(idx, 1);
-  saveState();
-  renderModules(); 
+window.toggleLecture = function(id) {
+  const idx = state.read.indexOf(id);
+  if (idx === -1) state.read.push(id); else state.read.splice(idx, 1);
+  saveState(); renderModules(); 
 }
 
-function toggleTask(id) {
-  const idx = state.doneTasks.indexOf(id);
-  if (idx === -1) state.doneTasks.push(id);
-  else state.doneTasks.splice(idx, 1);
-  saveState();
-  renderModules();
+window.toggleTask = function(id) {
+  const idx = state.done.indexOf(id);
+  if (idx === -1) state.done.push(id); else state.done.splice(idx, 1);
+  saveState(); renderModules();
 }
 
-// === ОБНОВЛЕНИЕ ИНТЕРФЕЙСА ===
+// === ПРОГРЕСС ===
 function updateUI() {
-  let totalLectures = 0;
-  let totalTasks = 0;
-  
-  courseData.forEach(m => {
-    totalLectures += m.lessons.length;
-    totalTasks += m.lessons.length;
-  });
+  let total = 0;
+  courseData.forEach(m => total += m.lessons.length);
 
-  const readCount = state.readLectures.length;
-  const doneCount = state.doneTasks.length;
+  const readCount = state.read.length;
+  const doneCount = state.done.length;
 
-  const readPct = Math.round((readCount / totalLectures) * 100) || 0;
-  const donePct = Math.round((doneCount / totalTasks) * 100) || 0;
-  const totalPct = Math.round(((readCount + doneCount) / (totalLectures + totalTasks)) * 100) || 0;
+  const readPct = Math.round((readCount / total) * 100) || 0;
+  const donePct = Math.round((doneCount / total) * 100) || 0;
+  const totalPct = Math.round(((readCount + doneCount) / (total * 2)) * 100) || 0;
 
-  // 01. Состояние
   document.getElementById('totalPercent').innerText = totalPct;
   document.getElementById('totalProgressBar').style.width = totalPct + '%';
   document.getElementById('tasksDoneCount').innerText = doneCount;
-  document.getElementById('totalTasksCount').innerText = totalTasks;
+  document.getElementById('totalTasksCount').innerText = total;
 
   document.getElementById('lecturesPercent').innerText = readPct;
   document.getElementById('lecturesProgressBar').style.width = readPct + '%';
   document.getElementById('lecturesDoneCount').innerText = readCount;
-  document.getElementById('totalLecturesCount').innerText = totalLectures;
+  document.getElementById('totalLecturesCount').innerText = total;
 
-  // 02. Поток данных
   renderChart();
 
-  // 04. Итоги
-  document.getElementById('resTasks').innerText = `${doneCount} / ${totalTasks}`;
-  document.getElementById('resLectures').innerText = `${readCount} / ${totalLectures}`;
+  document.getElementById('resTasks').innerText = `${doneCount} / ${total}`;
+  document.getElementById('resLectures').innerText = `${readCount} / ${total}`;
   
   if (state.testPassed) {
     document.getElementById('resTests').innerText = "Пройден";
@@ -546,14 +291,12 @@ function renderChart() {
   container.innerHTML = '';
 
   courseData.forEach((module, index) => {
-    let mLectures = module.lessons.length;
-    let mTasks = module.lessons.length;
-    
-    let read = module.lessons.filter(l => state.readLectures.includes(l.id)).length;
-    let done = module.lessons.filter(l => state.doneTasks.includes(l.id)).length;
+    let total = module.lessons.length;
+    let read = module.lessons.filter(l => state.read.includes(l.id)).length;
+    let done = module.lessons.filter(l => state.done.includes(l.id)).length;
 
-    let readPct = mLectures ? (read / mLectures) * 100 : 0;
-    let donePct = mTasks ? (done / mTasks) * 100 : 0;
+    let readPct = total ? (read / total) * 100 : 0;
+    let donePct = total ? (done / total) * 100 : 0;
 
     const group = document.createElement('div');
     group.className = 'chart-bar-group';
@@ -577,8 +320,8 @@ function getModuleProgress(module) {
   let total = module.lessons.length * 2;
   let score = 0;
   module.lessons.forEach(l => {
-    if(state.readLectures.includes(l.id)) score++;
-    if(state.doneTasks.includes(l.id)) score++;
+    if(state.read.includes(l.id)) score++;
+    if(state.done.includes(l.id)) score++;
   });
   return Math.round((score / total) * 100) || 0;
 }
@@ -588,7 +331,7 @@ let currentQuestion = 0;
 let currentScore = 0;
 let answered = false;
 
-function startTest() {
+window.startTest = function() {
   document.getElementById('testStart').classList.add('hidden');
   document.getElementById('testQuiz').classList.remove('hidden');
   currentQuestion = 0;
@@ -626,7 +369,6 @@ function selectAnswer(index, btn) {
   
   const q = quizData[currentQuestion];
   const allBtns = document.querySelectorAll('.option-btn');
-  
   allBtns.forEach(b => b.disabled = true);
   
   if (index === q.correct) {
@@ -641,7 +383,7 @@ function selectAnswer(index, btn) {
   document.getElementById('nextBtn').disabled = false;
 }
 
-function nextQuestion() {
+window.nextQuestion = function() {
   currentQuestion++;
   if (currentQuestion < quizData.length) {
     loadQuestion();
@@ -670,7 +412,41 @@ function finishTest() {
   saveState();
 }
 
-function resetTest() {
+window.resetTest = function() {
   document.getElementById('testResultView').classList.add('hidden');
   document.getElementById('testStart').classList.remove('hidden');
 }
+
+// === СКРОЛЛ, НАВИГАЦИЯ И КНОПКА НАВЕРХ ===
+const toTop = document.getElementById('toTop');
+if (toTop) {
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+window.addEventListener('scroll', () => {
+  const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  document.querySelector('.progress').style.width = (winScroll / height) * 100 + '%';
+
+  // Показ/скрытие кнопки наверх
+  if (toTop) {
+    toTop.classList.toggle('show', winScroll > 400);
+  }
+  
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+  
+  let current = '';
+  sections.forEach(sec => {
+    if (winScroll >= sec.offsetTop - 100) current = sec.id;
+  });
+  
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+});
